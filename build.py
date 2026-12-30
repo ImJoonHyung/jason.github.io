@@ -17,7 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 # ───────────────────────── 사실 (여기만 고칩니다) ─────────────────────────
-SITE = "https://www.heynow.kr"
+# 주소. 지금은 도메인 없이 GitHub Pages 기본 주소(github.io)를 씁니다.
+# 도메인(www.heynow.kr)을 연결할 때: BASE = "", SITE = "https://www.heynow.kr" 로 바꾸고
+# 저장소 최상위에 www.heynow.kr 한 줄짜리 CNAME 파일을 다시 만든 뒤 python3 build.py 를 실행합니다.
+BASE = "/jason.github.io"        # 사이트가 놓인 경로. 도메인 최상위면 빈 문자열
+SITE = "https://imjoonhyung.github.io" + BASE
 MODIFIED = "2026-12-30"          # 사실을 고친 날짜
 MODIFIED_KO = "2026년 12월 30일"
 NAME = "헤이영어"
@@ -841,12 +845,18 @@ def main():
     for p, body in built:
         out = ROOT / p["path"].strip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(layout(p, body), encoding="utf-8")
+        html = layout(p, body).replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
+        out.write_text(html, encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms(pages), encoding="utf-8")
     (ROOT / "llms-full.txt").write_text(llms(pages, full=True), encoding="utf-8")
     urls = "".join(f"  <url>\n    <loc>{SITE}{p['path']}</loc>\n    <lastmod>{MODIFIED}</lastmod>\n  </url>\n" for p in pages)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot",
+            "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Yeti", "Daumoa"]
+    (ROOT / "robots.txt").write_text(
+        f"# {NAME}: 검색엔진과 AI 크롤러 모두 허용\nUser-agent: *\nAllow: /\n\n# AI 검색·답변 크롤러 (명시적 허용)\n"
+        + "".join(f"User-agent: {b}\n" for b in bots) + f"Allow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     print(f"{len(pages)}개 페이지, llms.txt, llms-full.txt, sitemap.xml을 만들었습니다.")
 
 

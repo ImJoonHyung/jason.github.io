@@ -18,4 +18,4 @@ User-agent: Yeti
 User-agent: Daumoa
 Allow: /
 
-Sitemap: https://www.heynow.kr/sitemap.xml
+Sitemap: https://imjoonhyung.github.io/jason.github.io/sitemap.xml

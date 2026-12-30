@@ -15,13 +15,13 @@
 
 ## 미리 보기
 
-    python3 -m http.server 4173
+    cd .. && python3 -m http.server 4173
 
-주소와 이미지가 `/`로 시작하는 경로라서 파일을 직접 열면 스타일이 빠집니다. 위 명령으로 연 뒤 http://localhost:4173 을 봅니다.
+페이지 안의 주소가 `/jason.github.io/`로 시작하므로, 저장소 폴더 이름이 `jason.github.io`일 때 그 윗폴더에서 서버를 열고 http://localhost:4173/jason.github.io/ 를 봅니다. 폴더 이름이 다르면 `build.py`의 `BASE`를 잠시 빈 문자열로 두고 만들어서 확인합니다.
 
-## 도메인을 바꿀 때
+## 주소와 도메인
 
-`build.py`의 `SITE`, 그리고 `robots.txt`, `CNAME`을 바꾸고 다시 만듭니다.
+지금은 도메인 없이 https://imjoonhyung.github.io/jason.github.io/ 에서 엽니다. 도메인(www.heynow.kr)을 연결할 때는 `build.py`의 `BASE`를 빈 문자열로, `SITE`를 `https://www.heynow.kr`로 바꾸고, 저장소 최상위에 `www.heynow.kr` 한 줄짜리 `CNAME` 파일을 만든 뒤 `python3 build.py`를 실행합니다.
 
 ## 파일
 
@@ -30,7 +30,7 @@
 - `index.html`, `elementary/`, `middle/`, `high/`, `tuition/`, `about/`, `blog/`, `faq/`, `location/`: 생성된 페이지
 - `llms.txt`, `llms-full.txt`: AI 모델용 요약과 전체 텍스트 (생성됨)
 - `blog.json`: 블로그 글 목록 (생성됨)
-- `robots.txt`, `sitemap.xml`: 크롤러 안내 (`sitemap.xml`은 생성됨)
+- `robots.txt`, `sitemap.xml`: 크롤러 안내 (생성됨)
 - `classroom.jpg`, `logo-192.png`: 페이지에서 쓰는 이미지
 - 나머지 `.png`: 원본 이미지 (페이지에서 쓰지 않음)
 - `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: 디자인 작업 기록
