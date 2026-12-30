@@ -28,6 +28,7 @@ NAME = "헤이영어"
 NAME_EN = "HeyEnglish"
 TEL = "010-2490-0532"
 TEL_HREF = "tel:01024900532"
+CONTACT_HREF = "sms:01024900532"   # "상담 문의" 버튼이 여는 것. 전화로 바꾸려면 TEL_HREF와 같게 둡니다
 TEL_INTL = "+82-10-2490-0532"
 ADDRESS = "서울특별시 송파구 거여동 290-1 거여세신종합상가 610호"
 ADDRESS_SHORT = "서울 송파구 거여동 290-1 거여세신종합상가 610호"
@@ -142,9 +143,9 @@ FAQ = [
     ("length", "수업은 한 번에 얼마나 하나요?", "1회 수업 시간은 " + ", ".join(f"{c['name']} {c['mins']}분" for c in CLASSES) + "입니다."),
     ("ab", "초등 A반과 B반은 무엇이 다른가요?", f"수업 시간과 수강료가 다릅니다. 초등 A반은 {DAYS} {cls('elementary-a')['start']}~{cls('elementary-a')['end']}(1회 90분)에 월 {man(cls('elementary-a')['price'])}, 초등 B반은 {DAYS} {cls('elementary-b')['start']}~{cls('elementary-b')['end']}(1회 100분)에 월 {man(cls('elementary-b')['price'])}입니다. 수업 내용은 두 반 모두 개별 맞춤 교재와 5-Skills 통합 수업입니다."),
     ("what", f"{NAME}는 무엇을 가르치나요?", "읽기, 듣기, 쓰기, 말하기, 문법 다섯 영역을 연결해서 가르치는 5-Skills 통합 수업을 합니다. 교재와 진도는 학생 수준과 목표에 맞춰 개별로 정하고, 중등부와 고등부는 내신과 수능을 대비합니다."),
-    ("special", "방학 특강도 있나요?", "방학 기간에 특강을 엽니다. 2026년 겨울방학 특강은 1월 12일부터 2월 27일까지 초등부(월·수·금, 총 17회)와 중등부(화·목, 총 12회)로 진행했고 마감되었습니다. 다음 특강 일정은 전화로 문의해 주세요."),
-    ("consult", "상담은 어떻게 받나요?", f"{TEL}로 전화하면 됩니다. 전화 상담과 방문 상담 모두 가능하며, 상담 시간은 {HOURS_TEXT}입니다."),
-    ("online", "온라인으로 신청할 수 있나요?", f"온라인 신청 양식은 없습니다. 상담과 등록 문의는 전화({TEL})나 방문으로 받습니다."),
+    ("special", "방학 특강도 있나요?", "방학 기간에 특강을 엽니다. 2026년 겨울방학 특강은 1월 12일부터 2월 27일까지 초등부(월·수·금, 총 17회)와 중등부(화·목, 총 12회)로 진행했고 마감되었습니다. 다음 특강 일정은 문의해 주세요."),
+    ("consult", "상담은 어떻게 받나요?", f"상담 문의는 {TEL}로 받습니다. 방문 상담도 가능하며, 상담 시간은 {HOURS_TEXT}입니다."),
+    ("online", "온라인으로 신청할 수 있나요?", f"온라인 신청 양식은 없습니다. 상담과 등록 문의는 {TEL}로 받고, 방문 상담도 가능합니다."),
 ]
 FAQ_BY_ID = {f[0]: f for f in FAQ}
 
@@ -295,13 +296,13 @@ def cta():
     return f'''<section class="cta on-dark" id="contact" aria-labelledby="cta-h">
   <div class="wrap">
     <div>
-      <h2 id="cta-h">상담은 전화로 받습니다</h2>
-      <a class="tel" href="{TEL_HREF}">{TEL}</a>
+      <h2 id="cta-h">상담 문의</h2>
+      <a class="tel" href="{CONTACT_HREF}">{TEL}</a>
       <ul class="hours">{hours}</ul>
       <address>{ADDRESS_SHORT}</address>
     </div>
     <div class="actions">
-      <a class="btn mint" href="{TEL_HREF}">전화 걸기</a>
+      <a class="btn mint" href="{CONTACT_HREF}">문의하기</a>
       <a class="btn ghost" href="{MAP}" rel="noopener">네이버 지도에서 보기</a>
     </div>
   </div>
@@ -359,7 +360,7 @@ def layout(page, main):
 <footer class="site-footer">
   <div class="wrap">
     <p><strong>{NAME} ({NAME_EN})</strong></p>
-    <p>{ADDRESS_SHORT} · 전화 <a href="{TEL_HREF}">{TEL}</a></p>
+    <p>{ADDRESS_SHORT} · 문의 <a href="{TEL_HREF}">{TEL}</a></p>
     <p>원장 {DIRECTOR} · 등록번호 {BIZ_NO}</p>
   </div>
 </footer>
@@ -374,6 +375,7 @@ ICONS = {
     "class": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
     "faq": '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8"/><path d="M12 16.6v.1"/>',
     "pin": '<path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
+    "talk": '<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-6.5L8 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5Z"/><path d="M8 10h8M8 13h5"/>',
     "tel": '<path d="M6.2 4h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a1.8 1.8 0 0 1-2 1.8A15.5 15.5 0 0 1 4.4 6 1.8 1.8 0 0 1 6.2 4Z"/>',
 }
 
@@ -391,7 +393,7 @@ def tabbar(page):
             ("/location/", "pin", "오시는 길", path == "/location/")]
     cur = ' aria-current="page"'
     items = "".join(f'<a href="{h}"{cur if on else ""}>{icon(i)}<span>{t}</span></a>' for h, i, t, on in tabs)
-    return f'<nav class="tabbar" aria-label="빠른 메뉴">{items}<a class="call" href="{TEL_HREF}" aria-label="전화 상담 {TEL}">{icon("tel")}<span>전화</span></a></nav>'
+    return f'<nav class="tabbar" aria-label="빠른 메뉴">{items}<a class="call" href="{CONTACT_HREF}" aria-label="상담 문의 {TEL}">{icon("talk")}<span>상담</span></a></nav>'
 
 
 def class_switch(path):
@@ -446,7 +448,7 @@ def home():
       <h1>한 반 <em>최대 {CAPACITY}명,</em><br>원장이 직접 가르치는<br>거여동 {NAME}</h1>
       <p class="lede"><strong>{NAME}({NAME_EN})</strong>는 서울 송파구 거여동 거여세신종합상가 610호에 있는 영어 교습소입니다. 초등·중등·고등 정규반을 <strong>주 2회({DAYS})</strong> 운영하고, 월 수강료는 <strong>{PRICE_RANGE}</strong>입니다.</p>
       <div class="actions">
-        <a class="btn white" href="{TEL_HREF}">전화 상담 {TEL}</a>
+        <a class="btn white" href="{CONTACT_HREF}">상담 문의 {TEL}</a>
         <a class="text-link" href="/tuition/">수강료·시간표 보기</a>
       </div>
     </div>
@@ -528,7 +530,7 @@ def class_page(path, crumb, ids, h1, title, desc, lede, extra, faq_ids):
                  (f"{pre}월 수강료", won(c["price"]))]
     rows += [("대상", cs[0]["level"]), ("정원", f"한 반 최대 {CAPACITY}명"),
              ("가르치는 사람", f"원장 {DIRECTOR}<small>원장 직강</small>"), ("장소", "거여세신종합상가 610호<small>서울 송파구 거여동 290-1</small>")]
-    main = page_head(p, lede, f'<div class="actions"><a class="btn white" href="{TEL_HREF}">전화 상담 {TEL}</a></div>') + f'''
+    main = page_head(p, lede, f'<div class="actions"><a class="btn white" href="{CONTACT_HREF}">상담 문의 {TEL}</a></div>') + f'''
 <div class="page-body">
 <section aria-labelledby="s1">
   <div class="wrap">
@@ -628,7 +630,7 @@ def tuition():
              desc=f"{NAME} 정규반 월 수강료: {PRICES}. 모두 {DAYS} 주 2회 수업. {TIMES}. 한 반 최대 {CAPACITY}명, 원장 직강. 상담 {TEL}.",
              courses=ALL, faq=["tuition", "schedule", "length", "ab", "special"])
     main = page_head(p, f"<strong>{NAME} 정규반 월 수강료</strong>는 초등 A반 21만원, 초등 B반 23만원, 중등부 27만원, 고등부 33만원입니다. 네 개 반 모두 월요일과 수요일, 주 2회 수업하고 한 반은 최대 {CAPACITY}명입니다.",
-                     f'<div class="actions"><a class="btn white" href="{TEL_HREF}">전화 상담 {TEL}</a></div>') + f'''
+                     f'<div class="actions"><a class="btn white" href="{CONTACT_HREF}">상담 문의 {TEL}</a></div>') + f'''
 <div class="page-body">
 <section aria-labelledby="s1">
   <div class="wrap">
@@ -640,7 +642,7 @@ def tuition():
 <section class="tint" aria-labelledby="s2">
   <div class="wrap">
     <h2 id="s2">방학 특강 <span class="status">2026 겨울 특강 {SPECIAL["status"]}</span></h2>
-    <p>{NAME}는 방학 기간에 오전 특강을 엽니다. 아래는 {SPECIAL["period"]} 진행한 겨울방학 특강 구성입니다. 다음 특강 일정은 확정되면 안내하며, 전화로 문의하실 수 있습니다.</p>
+    <p>{NAME}는 방학 기간에 오전 특강을 엽니다. 아래는 {SPECIAL["period"]} 진행한 겨울방학 특강 구성입니다. 다음 특강 일정은 확정되면 안내합니다.</p>
     <div class="gap">{special_html()}</div>
   </div>
 </section>
@@ -703,7 +705,7 @@ def about():
     {facts([
         ("이름", f"{NAME}<small>영문 {NAME_EN}</small>"), ("종류", "영어 교습소"),
         ("원장", DIRECTOR), ("등록번호", BIZ_NO),
-        ("주소", ADDRESS_SHORT), ("전화", f'<a href="{TEL_HREF}">{TEL}</a>'),
+        ("주소", ADDRESS_SHORT), ("문의", f'<a href="{TEL_HREF}">{TEL}</a>'),
         ("대상", "초등학생, 중학생, 고등학생"), ("정규반", f"네 개 반, {DAYS} 주 2회"),
     ])}
   </div>
@@ -730,7 +732,7 @@ def faq_page():
              title=f"{NAME} 자주 묻는 질문 | 수강료, 정원, 시간표, 상담",
              desc=f"{NAME}(송파구 거여동 영어 교습소)에 대해 학부모가 자주 묻는 질문 {len(FAQ)}개와 답. 수강료 {PRICE_RANGE}, 한 반 최대 {CAPACITY}명, 원장 직강, {DAYS} 주 2회, 상담 {TEL}.",
              faq=ids)
-    main = page_head(p, f"학부모가 전화로 자주 묻는 질문 {len(FAQ)}개와 답입니다. <strong>{NAME}</strong>는 서울 송파구 거여동에 있는 영어 교습소이고, 여기에 없는 내용은 {TEL}로 물어보실 수 있습니다.") + f'''
+    main = page_head(p, f"학부모가 자주 묻는 질문 {len(FAQ)}개와 답입니다. <strong>{NAME}</strong>는 서울 송파구 거여동에 있는 영어 교습소이고, 여기에 없는 내용은 {TEL}로 물어보실 수 있습니다.") + f'''
 <div class="page-body">
 <section aria-label="질문과 답">
   <div class="wrap">
@@ -764,11 +766,11 @@ def blog_page():
 def location():
     p = dict(path="/location/", crumb="오시는 길", h1="헤이영어 오시는 길과 상담",
              title=f"{NAME} 오시는 길과 상담 | 거여세신종합상가 610호",
-             desc=f"{NAME}는 {ADDRESS_SHORT}에 있습니다. 상담 전화 {TEL}, 상담 시간 {HOURS_TEXT}. 전화 상담과 방문 상담 모두 가능합니다.",
+             desc=f"{NAME}는 {ADDRESS_SHORT}에 있습니다. 상담 문의 {TEL}, 상담 시간 {HOURS_TEXT}. 방문 상담도 가능합니다.",
              faq=["where", "consult", "online"])
     hours = "".join(f'<tr><th scope="row">{d}</th><td>{o} ~ {c}</td></tr>' for d, o, c in HOURS)
-    main = page_head(p, f"<strong>{NAME}</strong>는 {ADDRESS_SHORT}에 있습니다. 상담은 전화 {TEL}로 받고, 방문 상담도 가능합니다.",
-                     f'<div class="actions"><a class="btn white" href="{MAP}" rel="noopener">네이버 지도에서 보기</a><a class="text-link" href="{TEL_HREF}">전화 {TEL}</a></div>') + f'''
+    main = page_head(p, f"<strong>{NAME}</strong>는 {ADDRESS_SHORT}에 있습니다. 상담 문의는 {TEL}로 받고, 방문 상담도 가능합니다.",
+                     f'<div class="actions"><a class="btn white" href="{MAP}" rel="noopener">네이버 지도에서 보기</a><a class="text-link" href="{CONTACT_HREF}">상담 문의 {TEL}</a></div>') + f'''
 <div class="page-body">
 <section aria-labelledby="s1">
   <div class="wrap">
@@ -784,9 +786,9 @@ def location():
 <section class="tint" aria-labelledby="s2">
   <div class="wrap">
     <h2 id="s2">상담 시간과 방법</h2>
-    <p>상담은 전화와 방문으로 받습니다. 온라인 신청 양식은 없습니다.</p>
+    <p>상담 문의는 {TEL}로 받고, 방문 상담도 가능합니다. 온라인 신청 양식은 없습니다.</p>
     <div class="gap table-wrap"><table>
-      <caption>{NAME} 상담 시간. 전화 {TEL}.</caption>
+      <caption>{NAME} 상담 시간. 상담 문의 {TEL}.</caption>
       <thead><tr><th scope="col">요일</th><th scope="col">상담 시간</th></tr></thead>
       <tbody>{hours}</tbody>
     </table></div>
@@ -811,11 +813,11 @@ def md_table():
 
 def llms(pages, full=False):
     out = [f"# {NAME} ({NAME_EN})", "",
-           f"> {NAME}는 서울 송파구 거여동 거여세신종합상가 610호에 있는 소수정예 영어 교습소입니다. 원장 {DIRECTOR}이 모든 수업을 직접 가르치고, 한 반 최대 {CAPACITY}명으로 초등·중등·고등 정규반을 주 2회({DAYS}) 운영하며, 월 수강료는 {PRICE_RANGE}입니다. 상담 전화는 {TEL}입니다.", "",
-           f"최종 수정: {MODIFIED}. 시간표와 수강료는 학기에 따라 바뀔 수 있으므로 등록 전 전화로 확인이 필요합니다.", "",
+           f"> {NAME}는 서울 송파구 거여동 거여세신종합상가 610호에 있는 소수정예 영어 교습소입니다. 원장 {DIRECTOR}이 모든 수업을 직접 가르치고, 한 반 최대 {CAPACITY}명으로 초등·중등·고등 정규반을 주 2회({DAYS}) 운영하며, 월 수강료는 {PRICE_RANGE}입니다. 상담 문의는 {TEL}로 받습니다.", "",
+           f"최종 수정: {MODIFIED}. 시간표와 수강료는 학기에 따라 바뀔 수 있으므로 등록 전 문의로 확인이 필요합니다.", "",
            "## 기본 정보", "",
            f"- 이름: {NAME} (영문 {NAME_EN})", "- 종류: 영어 교습소 (초등학생·중학생·고등학생 대상)", f"- 주소: {ADDRESS}",
-           f"- 전화: {TEL}", f"- 상담 시간: {HOURS_TEXT} (전화 상담, 방문 상담 가능. 온라인 신청 양식 없음)",
+           f"- 전화: {TEL}", f"- 상담 시간: {HOURS_TEXT} (방문 상담 가능. 온라인 신청 양식 없음)",
            f"- 원장: {DIRECTOR} (모든 수업 원장 직강)", f"- 한 반 정원: 최대 {CAPACITY}명", "- 대상 지역: 송파구 거여동, 마천동 등 송파구",
            f"- 네이버 지도: {MAP}", f"- 네이버 블로그: {BLOG}", f"- 홈페이지: {SITE}/", "",
            "## 정규반 시간표와 월 수강료", "", md_table(), "",
@@ -824,7 +826,7 @@ def llms(pages, full=False):
            f"방학 기간에 오전 특강을 엽니다. {SPECIAL['label']}({SPECIAL['start']} ~ {SPECIAL['end']})은 마감되었고, 구성은 다음과 같았습니다.", ""]
     for g in SPECIAL["groups"]:
         out.append(f"- {g['name']} ({g['meta'].replace(' 오전 · ', ', ')}): " + ", ".join(f"{t} {s.split(' (')[0]}" for t, s in g["rows"]))
-    out += ["", f"다음 특강 일정은 전화({TEL})로 문의합니다.", ""]
+    out += ["", f"다음 특강 일정은 {TEL}로 문의합니다.", ""]
     if full:
         out += ["## 원장 인사말", "", f"> {QUOTE}", f"> ({DIRECTOR}, {NAME} 원장)", "", "## 자주 묻는 질문", ""]
         for _, q, a in FAQ:
