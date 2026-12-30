@@ -1,0 +1,21 @@
+# 헤이영어: 검색엔진과 AI 크롤러 모두 허용
+User-agent: *
+Allow: /
+
+# AI 검색·답변 크롤러 (명시적 허용)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: Yeti
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://www.heynow.kr/sitemap.xml
