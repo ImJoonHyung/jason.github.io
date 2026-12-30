@@ -305,13 +305,12 @@ def cta():
 
 
 def note():
-    return f'<p class="note">시간표와 수강료는 학기에 따라 바뀔 수 있습니다. 등록 전에 <a href="{TEL_HREF}">{TEL}</a>로 확인해 주세요. 최종 수정 <time datetime="{MODIFIED}">{MODIFIED_KO}</time>.</p>'
+    return f'<p class="note">시간표와 수강료는 학기에 따라 바뀔 수 있습니다. 등록 전에 <a href="{TEL_HREF}">{TEL}</a>로 확인해 주세요.</p>'
 
 
 def layout(page, main):
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if h == page["path"] else ""}>{t}</a>' for h, t in NAV)
-    foot = "".join(f'<a href="{h}">{t}</a>' for h, t in [("/", "홈")] + NAV)
     url = SITE + page["path"]
     return f'''<!DOCTYPE html>
 <html lang="ko">
@@ -346,7 +345,6 @@ def layout(page, main):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><img src="/logo-192.png" alt="" width="192" height="173">{NAME}</a>
-    <a class="header-call" href="{TEL_HREF}">{TEL}</a>
     <nav class="site-nav" aria-label="주요 메뉴">{nav}</nav>
   </div>
 </header>
@@ -359,8 +357,6 @@ def layout(page, main):
     <p><strong>{NAME} ({NAME_EN})</strong></p>
     <p>{ADDRESS_SHORT} · 전화 <a href="{TEL_HREF}">{TEL}</a></p>
     <p>원장 {DIRECTOR} · 등록번호 {BIZ_NO}</p>
-    <nav aria-label="전체 페이지">{foot}</nav>
-    <p>최종 수정 <time datetime="{MODIFIED}">{MODIFIED_KO}</time> · <a href="/llms.txt">AI용 요약(llms.txt)</a></p>
   </div>
 </footer>
 {tabbar(page)}
@@ -443,7 +439,7 @@ def home():
     main = f'''<div class="hero on-dark">
   <div class="wrap">
     <div class="copy">
-      <h1>한 반 <em>최대 {CAPACITY}명,</em><br>원장이 직접 가르치는<br>거여동 영어 교습소</h1>
+      <h1>한 반 <em>최대 {CAPACITY}명,</em><br>원장이 직접 가르치는<br>거여동 {NAME}</h1>
       <p class="lede"><strong>{NAME}({NAME_EN})</strong>는 서울 송파구 거여동 거여세신종합상가 610호에 있는 영어 교습소입니다. 초등·중등·고등 정규반을 <strong>주 2회({DAYS})</strong> 운영하고, 월 수강료는 <strong>{PRICE_RANGE}</strong>입니다.</p>
       <div class="actions">
         <a class="btn white" href="{TEL_HREF}">전화 상담 {TEL}</a>
@@ -743,13 +739,12 @@ def faq_page():
 
 
 def blog_page():
-    first, last = (POSTS[-1]["date"][:4], POSTS[0]["date"]) if POSTS else ("", "")
     cats = sorted({x["category"] for x in POSTS if x["category"]})
     p = dict(path="/blog/", crumb="블로그", h1="헤이영어 블로그 글",
              title=f"{NAME} 블로그 글 | 영어 공부법, 커리큘럼, 수업 이야기",
              desc=f"{NAME}(송파구 거여동 영어 교습소)가 네이버 블로그에 쓴 글 {len(POSTS)}개의 목록입니다. {', '.join(cats[:6])} 등을 다룹니다. 제목을 누르면 블로그 원문으로 이동합니다.",
              posts=POSTS)
-    main = page_head(p, f"<strong>{NAME}</strong>가 네이버 블로그에 쓴 글 {len(POSTS)}개입니다. 영어 공부법, 커리큘럼, 수업 이야기를 다루며, 제목을 누르면 블로그 원문으로 이동합니다. 가장 최근 글은 {ko_date(last)}에 올렸습니다.",
+    main = page_head(p, f"<strong>{NAME}</strong>에 대한 더 자세한 내용은 블로그에서 확인하세요. 수업 이야기, 영어 공부법, 커리큘럼을 담았습니다.",
                      f'<div class="actions"><a class="btn white" href="{BLOG}" rel="noopener">네이버 블로그 바로 가기</a></div>') + f'''
 <div class="page-body">
 <section aria-label="블로그 글 목록">

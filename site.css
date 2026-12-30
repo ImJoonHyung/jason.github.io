@@ -62,12 +62,10 @@ p { margin: 0; text-wrap: pretty; }
 
 /* 머리 */
 .site-header { background: var(--paper); border-bottom: 1px solid var(--line); z-index: 20; }
-.site-header .wrap { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand call" "nav nav"; align-items: center; column-gap: 16px; }
+.site-header .wrap { display: grid; grid-template-columns: 1fr; grid-template-areas: "brand" "nav"; align-items: center; column-gap: 16px; }
 .brand { grid-area: brand; display: flex; align-items: center; gap: 10px; min-height: 64px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; }
 .brand:hover { color: var(--blue); }
 .brand img { width: 46px; height: 41px; }
-.header-call { grid-area: call; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
-.header-call:hover { background: var(--blue-deep); color: #fff; }
 .site-nav { grid-area: nav; display: flex; gap: 4px; overflow-x: auto; margin: 0 -20px; padding: 0 12px 10px; scrollbar-width: none; }
 .site-nav::-webkit-scrollbar { display: none; }
 .site-nav a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap; }
@@ -76,7 +74,7 @@ p { margin: 0; text-wrap: pretty; }
 @media (min-width: 960px) {
   .wrap { padding: 0 32px; }
   .site-header { position: sticky; top: 0; }
-  .site-header .wrap { grid-template-columns: auto 1fr auto; grid-template-areas: "brand nav call"; column-gap: 24px; }
+  .site-header .wrap { grid-template-columns: auto 1fr; grid-template-areas: "brand nav"; column-gap: 24px; }
   .brand { min-height: 72px; }
   .site-nav { margin: 0; padding: 0; justify-content: flex-end; overflow: visible; }
 }
@@ -258,11 +256,10 @@ figure.photo { margin: 0; }
 /* 휴대폰 다듬기 */
 @media (max-width: 959px) {
   html { scroll-padding-top: 16px; }
-  .site-header .wrap { grid-template-areas: "brand call"; }
+  .site-header .wrap { grid-template-areas: "brand"; }
   .site-nav { display: none; }
   .brand { min-height: 58px; }
-  .header-call { min-height: 44px; padding: 0 14px; font-size: .95rem; background: var(--tint); color: var(--blue); }
-  .hero .wrap { padding-top: 32px; }
+    .hero .wrap { padding-top: 32px; }
   .actions .btn { width: 100%; }
   .actions .text-link { display: inline-flex; align-items: center; min-height: 44px; }
   .more a, .tiles-note a, .link-list a, .site-footer nav a { min-height: 44px; }
